@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head><title>Meeting Copilot</title><style>
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: monospace;
+    margin: 0;
+    padding: 20px;
+}
+h1, h2, h3 { color: #00ff66; text-transform: uppercase; }
+.container { border: 2px solid #222222; padding: 20px; margin-top: 20px; }
+button {
+    background-color: #00ff66; color: #000000;
+    border: none; padding: 10px 20px; font-weight: bold;
+    cursor: pointer; text-transform: uppercase; margin-top: 10px;
+}
+button:hover { background-color: #ffffff; }
+input, textarea, select {
+    background-color: #111111; color: #ffffff;
+    border: 1px solid #00ff66; padding: 10px;
+    width: 100%; box-sizing: border-box; margin-bottom: 10px;
+    font-family: monospace;
+}
+.output {
+    background-color: #111111; border: 1px dashed #00ff66;
+    padding: 10px; min-height: 100px; margin-top: 20px;
+    white-space: pre-wrap;
+}
+</style></head>
+<body>
+    <h1>AI Meeting Copilot</h1>
+    <div class="container">
+        <h2>Transcript Processor</h2>
+        <textarea id="transcript" rows="6" placeholder="Paste meeting transcript here..."></textarea>
+        <label><input type="checkbox" id="pii" checked> Enable PII Redaction</label><br>
+        <button onclick="process()">Generate Summary & Action Items</button>
+        
+        <h3>Output</h3>
+        <div id="out" class="output">Awaiting transcript...</div>
+    </div>
+    <script>
+        function process() {
+            let pii = document.getElementById('pii').checked;
+            let res = 'Processing transcript...\n';
+            if (pii) res += 'Redacting sensitive information...\n';
+            res += '\n**Executive Summary:**\nTeam aligned on Q3 goals. Budget approved.\n\n**Action Items:**\n1. [REDACTED] to send finalized budget.\n2. Update staging environment.';
+            document.getElementById('out').innerText = res;
+        }
+    </script>
+</body>
+</html>

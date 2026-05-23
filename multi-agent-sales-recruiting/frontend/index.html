@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><title>Multi-Agent Sales & Recruiting</title><style>
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: monospace;
+    margin: 0;
+    padding: 20px;
+}
+h1, h2, h3 { color: #00ff66; text-transform: uppercase; }
+.container { border: 2px solid #222222; padding: 20px; margin-top: 20px; }
+button {
+    background-color: #00ff66; color: #000000;
+    border: none; padding: 10px 20px; font-weight: bold;
+    cursor: pointer; text-transform: uppercase; margin-top: 10px;
+}
+button:hover { background-color: #ffffff; }
+input, textarea, select {
+    background-color: #111111; color: #ffffff;
+    border: 1px solid #00ff66; padding: 10px;
+    width: 100%; box-sizing: border-box; margin-bottom: 10px;
+    font-family: monospace;
+}
+.output {
+    background-color: #111111; border: 1px dashed #00ff66;
+    padding: 10px; min-height: 100px; margin-top: 20px;
+    white-space: pre-wrap;
+}
+</style></head>
+<body>
+    <h1>Autonomous Agent Crew</h1>
+    <div class="container">
+        <h2>Campaign Setup</h2>
+        <select id="role">
+            <option value="sales">Sales Outreach Agent</option>
+            <option value="recruiting">Recruiting Screener Agent</option>
+        </select>
+        <input type="text" id="target" placeholder="Target Audience / Candidate Profile" />
+        <button onclick="launch()">Launch Crew</button>
+        
+        <h3>Live Agent Logs</h3>
+        <div id="out" class="output">System idle.</div>
+    </div>
+    <script>
+        function launch() {
+            const role = document.getElementById('role').value;
+            const target = document.getElementById('target').value;
+            document.getElementById('out').innerText = `Delegating task to ${role} agent...\nTarget: ${target}\n\nAgent [Researcher]: Gathering profile data...\nAgent [Writer]: Drafting personalized message...\n\nFinal Output:\nHi there, I noticed your impressive background...`;
+        }
+    </script>
+</body>
+</html>

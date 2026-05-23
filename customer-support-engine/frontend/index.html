@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head><title>Customer Support Engine</title><style>
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: monospace;
+    margin: 0;
+    padding: 20px;
+}
+h1, h2, h3 { color: #00ff66; text-transform: uppercase; }
+.container { border: 2px solid #222222; padding: 20px; margin-top: 20px; }
+button {
+    background-color: #00ff66; color: #000000;
+    border: none; padding: 10px 20px; font-weight: bold;
+    cursor: pointer; text-transform: uppercase; margin-top: 10px;
+}
+button:hover { background-color: #ffffff; }
+input, textarea, select {
+    background-color: #111111; color: #ffffff;
+    border: 1px solid #00ff66; padding: 10px;
+    width: 100%; box-sizing: border-box; margin-bottom: 10px;
+    font-family: monospace;
+}
+.output {
+    background-color: #111111; border: 1px dashed #00ff66;
+    padding: 10px; min-height: 100px; margin-top: 20px;
+    white-space: pre-wrap;
+}
+</style></head>
+<body>
+    <h1>AI Customer Support Engine</h1>
+    <div class="container">
+        <h2>Submit Ticket</h2>
+        <textarea id="ticket" rows="4" placeholder="Describe your issue..."></textarea>
+        <button onclick="submitTicket()">Process Ticket</button>
+        
+        <h3>Routing & Resolution</h3>
+        <div id="out" class="output">Ready for input...</div>
+    </div>
+    <script>
+        function submitTicket() {
+            const t = document.getElementById('ticket').value;
+            let out = 'Analyzing sentiment...\n';
+            out += 'Sentiment: ' + (t.length > 20 ? 'Frustrated' : 'Neutral') + '\n';
+            out += 'Routing to: Tier 2 Technical Support\n\n';
+            out += 'Drafted Response:\nHello, I understand you are having an issue. Let me look into your account...';
+            document.getElementById('out').innerText = out;
+        }
+    </script>
+</body>
+</html>

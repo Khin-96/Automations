@@ -1,0 +1,49 @@
+{
+  "job_description": {
+    "role": "Lead AI Architect",
+    "department": "Emerging Technologies",
+    "requirements": [
+      "5+ years of experience deploying production machine learning models and LLMs",
+      "Expert knowledge of LangChain, LlamaIndex, or LangGraph for workflow orchestration",
+      "Hands-on experience with vector databases like Pinecone, Milvus, or Qdrant",
+      "Proficient in Python and containerization using Docker/Kubernetes on AWS",
+      "Strong leadership and collaboration skills, with history of guiding tech teams"
+    ],
+    "preferred": [
+      "Familiarity with agentic workflows and multi-agent patterns (CrewAI, Autogen)",
+      "Contributions to open-source LLM or orchestration tools"
+    ]
+  },
+  "candidates": [
+    {
+      "name": "Sarah Jenkins",
+      "email": "sarah.jenkins@techdev.io",
+      "phone": "+1-555-0192",
+      "skills": [
+        "Python", "LangChain", "CrewAI", "Docker", "Pinecone", "AWS ECS", "FastAPI", "Kubernetes"
+      ],
+      "experience": "6 years as Senior AI Engineer at InnovateTech. Led the migration of legacy databases to Pinecone vector search, saving 40% in cost. Architected dynamic customer-service agents utilizing CrewAI and LangGraph. Containerized and deployed 12 microservices to AWS ECS using CI/CD pipelines.",
+      "education": "M.S. in Computer Science, Stanford University"
+    },
+    {
+      "name": "David Chen",
+      "email": "david.chen@cloudworks.com",
+      "phone": "+1-555-0143",
+      "skills": [
+        "Python", "TensorFlow", "PyTorch", "Flask", "MySQL", "AWS S3", "Git"
+      ],
+      "experience": "3 years as ML Developer at CloudWorks. Maintained traditional convolutional neural networks for image classification pipelines. Created internal REST APIs using Flask to serve predictions. Managed data pipelines on AWS S3 and RDS storage systems.",
+      "education": "B.S. in Software Engineering, University of Washington"
+    },
+    {
+      "name": "Marcus Vance",
+      "email": "marcus.vance@agilesystems.net",
+      "phone": "+1-555-0177",
+      "skills": [
+        "Java", "Python", "LlamaIndex", "LangChain", "Milvus", "Docker", "AWS Fargate", "React"
+      ],
+      "experience": "5 years as Systems Engineer at Agile Systems. Integrated LlamaIndex RAG pipelines with enterprise Java backend apps. Built custom vector indexing engines using Milvus. Containerized Python data scripts using Docker for deployment on AWS Fargate.",
+      "education": "B.S. in Computer Science, Georgia Tech"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "doc_001",
+    "title": "Corporate Remote Work Policy 2026",
+    "source": "Confluence / Human Resources / Policies / RemoteWork2026",
+    "content": "The standard remote work policy for 2026 mandates that all full-time employees are eligible for up to three remote working days per week, subject to departmental approval. CORE hours remain 10:00 AM to 4:00 PM EST, during which all team members must be online and responsive on Slack. Reimbursements for home office expenses are capped at 500 USD annually. To claim home office expenses, employees must submit receipts through the Expensify portal under the tag Home-Office-2026. This cap covers high-speed internet, ergonomic chairs, and external monitors. Approval from the direct line manager is required prior to purchasing any office hardware exceeding 150 USD."
+  },
+  {
+    "id": "doc_002",
+    "title": "Information Security and Data Encryption Standard",
+    "source": "Notion / Security / Compliance / EncryptionStandard",
+    "content": "All corporate databases must be encrypted at rest and in transit using industry-standard AES-256 and TLS 1.3 protocols, respectively. Key management is handled through AWS Key Management Service (KMS), utilizing automatic annual key rotation. Direct access to production databases is strictly restricted to certified site reliability engineers (SREs) and requires temporary, audited IAM session tokens. Any external data sharing must undergo PII redaction using the automated compliance pipeline before export. Failure to comply with these rules will result in immediate escalation to the Chief Information Security Officer (CISO)."
+  },
+  {
+    "id": "doc_003",
+    "title": "API Gateway and Microservice Architecture Guide",
+    "source": "GitHub / Tech-Docs / Architecture / APIGateway",
+    "content": "Our modern tech stack utilizes Kong API Gateway as the single point of entry for all external client requests. The gateway handles rate limiting, authentication via JWT verification, and SSL termination. The backend microservices are written in Python (FastAPI) and Go, running in Docker containers orchestrated by Amazon ECS Fargate. Microservice-to-microservice communication is asynchronous and mediated via Apache Kafka topics. To prevent cascading failures, all inter-service HTTP requests must use the Tenacity library to implement exponential backoff retry strategies with circuit-breaker patterns."
+  },
+  {
+    "id": "doc_004",
+    "title": "Pinecone Index and Embedding Configuration Specs",
+    "source": "Notion / Engineering / Data-Platform / VectorSearch",
+    "content": "The Enterprise Knowledge Base index is hosted on Pinecone Serverless (us-east-1). We utilize OpenAI text-embedding-3-small yielding 1536-dimensional vectors. Distance metric is set to Cosine Similarity. To improve retrieval relevance, we implement hybrid search. We query Pinecone for vector matches and combine results with an elastic BM25 keyword matching engine. We apply a reciprocal rank fusion (RRF) algorithm with a constant k=60 to merge the vector and keyword ranks. A final cross-encoder reranker (bge-reranker-large) filters the top 25 candidates down to the best 5 before feeding them to the LLM context window."
+  }
+]

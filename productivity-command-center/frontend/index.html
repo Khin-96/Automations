@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head><title>Productivity Command Center</title><style>
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: monospace;
+    margin: 0;
+    padding: 20px;
+}
+h1, h2, h3 { color: #00ff66; text-transform: uppercase; }
+.container { border: 2px solid #222222; padding: 20px; margin-top: 20px; }
+button {
+    background-color: #00ff66; color: #000000;
+    border: none; padding: 10px 20px; font-weight: bold;
+    cursor: pointer; text-transform: uppercase; margin-top: 10px;
+}
+button:hover { background-color: #ffffff; }
+input, textarea, select {
+    background-color: #111111; color: #ffffff;
+    border: 1px solid #00ff66; padding: 10px;
+    width: 100%; box-sizing: border-box; margin-bottom: 10px;
+    font-family: monospace;
+}
+.output {
+    background-color: #111111; border: 1px dashed #00ff66;
+    padding: 10px; min-height: 100px; margin-top: 20px;
+    white-space: pre-wrap;
+}
+</style>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
+</head>
+<body>
+    <h1>Productivity Command Center</h1>
+    <div class="container">
+        <h2>Workflow Orchestration</h2>
+        <button onclick="start()">Run Executive Summary Workflow</button>
+        <div id="out" class="output">Workflow idle.</div>
+    </div>
+    <div class="container">
+        <h2>State Graph</h2>
+        <div class="mermaid">
+        graph TD
+            A[Start] --> B[Fetch Data]
+            B --> C[Analyze Metrics]
+            C --> D[Generate Summary]
+            D --> E[Email Stakeholders]
+            classDef default fill:#000000,stroke:#00ff66,stroke-width:2px,color:#ffffff;
+        </div>
+    </div>
+    <script>
+        function start() {
+            document.getElementById('out').innerText = 'Initiating LangGraph agent execution...\nStep 1: Fetching weekly metrics... OK\nStep 2: Synthesizing summary... OK\nWorkflow Complete.';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head><title>Enterprise RAG Intelligence</title><style>
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: monospace;
+    margin: 0;
+    padding: 20px;
+}
+h1, h2, h3 { color: #00ff66; text-transform: uppercase; }
+.container { border: 2px solid #222222; padding: 20px; margin-top: 20px; }
+button {
+    background-color: #00ff66; color: #000000;
+    border: none; padding: 10px 20px; font-weight: bold;
+    cursor: pointer; text-transform: uppercase; margin-top: 10px;
+}
+button:hover { background-color: #ffffff; }
+input, textarea, select {
+    background-color: #111111; color: #ffffff;
+    border: 1px solid #00ff66; padding: 10px;
+    width: 100%; box-sizing: border-box; margin-bottom: 10px;
+    font-family: monospace;
+}
+.output {
+    background-color: #111111; border: 1px dashed #00ff66;
+    padding: 10px; min-height: 100px; margin-top: 20px;
+    white-space: pre-wrap;
+}
+</style></head>
+<body>
+    <h1>Enterprise RAG Platform</h1>
+    <div class="container">
+        <h2>Document Ingestion</h2>
+        <input type="file" id="docUpload" />
+        <button onclick="ingest()">Ingest to VectorDB</button>
+        <div id="ingestOut" class="output">Awaiting documents...</div>
+    </div>
+    <div class="container">
+        <h2>Query Engine</h2>
+        <input type="text" id="query" placeholder="Ask a question about the company..." />
+        <button onclick="search()">Search</button>
+        <div id="searchOut" class="output">Awaiting query...</div>
+    </div>
+    <script>
+        function ingest() { document.getElementById('ingestOut').innerText = 'Processing and chunking document...\nStoring embeddings in Pinecone...\nDone.'; }
+        function search() { document.getElementById('searchOut').innerText = 'Querying hybrid search...\nSynthesizing via LLM...\n\nAnswer: Based on the internal docs, the procedure requires supervisor approval.'; }
+    </script>
+</body>
+</html>
